@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Managed Cloud Hosting for Agencies & SMBs | Cloudways Review & Guide</title>
+    <meta name="description" content="Experience lightning-fast managed cloud hosting with Cloudways. Deploy WordPress, Magento, or PHP apps in minutes. Get enterprise-grade performance and 24/7 support.">
+    <meta name="keywords" content="Cloudways, Managed Cloud Hosting, WordPress Hosting, Cloud Hosting Services, Fast Web Hosting">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yourdomain.com/">
+    <meta property="og:title" content="Managed Cloud Hosting Simplified | Cloudways Affiliate">
+    <meta property="og:description" content="Deploy and manage high-performance cloud servers with ease. No sys-admin skills required.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=1200">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Managed Cloud Hosting Simplified | Cloudways Affiliate">
+    <meta property="twitter:description" content="Scale your business with Managed Cloud Hosting. 24/7 support, dedicated firewalls, and optimized stack.">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Cloud Hosting Expert",
+      "url": "https://yourdomain.com",
+      "logo": "https://yourdomain.com/logo.png",
+      "description": "Providing expert insights and guides on managed cloud hosting with Cloudways.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "contact@yourdomain.com",
+        "contactType": "customer support"
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2e72d2;
+            --primary-dark: #1a5ab3;
+            --secondary: #0c162d;
+            --accent: #4ade80;
+            --text-main: #2d3748;
+            --text-light: #718096;
+            --white: #ffffff;
+            --bg-light: #f7fafc;
+            --glass: rgba(255, 255, 255, 0.8);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--text-main);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Loading Animation */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--bg-light);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* General Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2, h3 {
+            color: var(--secondary);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 10px 20px rgba(46, 114, 210, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(46, 114, 210, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-left: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(46, 114, 210, 0.05);
+            transform: translateY(-3px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: transparent;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 12px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: radial-gradient(circle at top right, #eef2ff, #ffffff);
+            padding: 180px 0 120px;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(46, 114, 210, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        /* Pricing */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid #eee;
+            position: relative;
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--primary);
+            transform: scale(1.05);
+        }
+
+        .price-card .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .price-val {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .price-val span {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        /* Steps */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .step {
+            position: relative;
+            text-align: center;
+        }
+
+        .step-num {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin: 0 auto 20px;
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 15px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .faq-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .faq-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease-out;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-content {
+            padding: 0 20px 20px 20px;
+            max-height: 200px;
+        }
+
+        /* Scroll Top */
+        #scrollTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #a0aec0;
+        }
+
+        .affiliate-disclosure {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 20px;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.4s;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            }
+            .nav-links.active { right: 0; }
+            .mobile-toggle { display: block; }
+            .btn-secondary { margin-left: 0; margin-top: 15px; }
+            .pricing-grid { transform: none !important; }
+            .price-card.popular { transform: none; }
+        }
+
+        /* Animations for features icons */
+        .icon-svg { width: 32px; height: 32px; fill: currentColor; }
+    </style>
+</head>
+<body>
+
+    <div id="loader"><div class="spinner"></div></div>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">CloudHost<span>Pro</span></a>
+            <div class="nav-links" id="navLinks">
+                <a href="#why-cloud" class="nav-link">Why Cloud</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="#how-to" class="nav-link">Guide</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="#" class="btn btn-primary">Start Free</a>
+            </div>
+            <div class="mobile-toggle" id="mobileToggle">☰</div>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <div class="container hero-content">
+            <h1>Managed Cloud Hosting Engineered for Growth</h1>
+            <p>Deploy high-performance servers from DigitalOcean, AWS, and Google Cloud in minutes. Simplify your workflow with Cloudways' managed platform.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn btn-primary">Start with Cloudways</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div style="margin-top: 50px; opacity: 0.6;">
+                <p style="font-size: 0.9rem;">Trusted by 80,000+ agencies and businesses worldwide</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="why-cloud" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Move to Cloud Hosting?</h2>
+                <p>Traditional shared hosting limits your growth. Cloud hosting provides the agility and power needed for modern websites.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Isolated Resources</h3>
+                    <p>Unlike shared hosting, you get dedicated RAM, CPU, and bandwidth. No more "noisy neighbors" slowing down your site.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Instant Scalability</h3>
+                    <p>Traffic spike? Scale your server resources vertically with a single click without any downtime.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>High Availability</h3>
+                    <p>Your data is mirrored across multiple nodes, ensuring that your website remains online even if hardware fails.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Cloudways Premium Features</h2>
+                <p>Everything you need to manage your servers like a pro, minus the complexity.</p>
+            </div>
+            <div class="features-grid">
+                <!-- 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M13 3l-2 0l-9 9l0 7l7 0l9 -9l-5 -5zm-1 2l2.5 2.5l-7.5 7.5l-2.5 -2.5l7.5 -7.5z"/></svg>
+                    </div>
+                    <h3>Fast SSD Servers</h3>
+                    <p>All servers use dedicated SSD storage for lightning-fast read/write speeds and optimal performance.</p>
+                </div>
+                <!-- 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                    </div>
+                    <h3>Free SSL Certificate</h3>
+                    <p>Secure your site with one-click Let's Encrypt SSL installation for all your domains at no extra cost.</p>
+                </div>
+                <!-- 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+                    </div>
+                    <h3>Automatic Backups</h3>
+                    <p>Set up automated off-site backups with your preferred frequency, from every hour to every week.</p>
+                </div>
+                <!-- 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 12h-2v-2h2v2zm0-4h-2V6h2v4z"/></svg>
+                    </div>
+                    <h3>24/7 Expert Support</h3>
+                    <p>Get assistance via Live Chat any time of the day. Their experts are always ready to solve your technical issues.</p>
+                </div>
+                <!-- 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9v-2h2v2zm0-4H9V7h2v5z"/></svg>
+                    </div>
+                    <h3>One-Click WP</h3>
+                    <p>Launch WordPress, WooCommerce, or Magento instances in seconds with the optimized stack pre-installed.</p>
+                </div>
+                <!-- 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z"/></svg>
+                    </div>
+                    <h3>Cloudways CDN</h3>
+                    <p>Deliver your content globally with incredible speed using the powerful integrated Cloudways CDN.</p>
+                </div>
+                <!-- 7 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    </div>
+                    <h3>Team Collaboration</h3>
+                    <p>Add team members, assign permissions, and collaborate on projects without sharing master credentials.</p>
+                </div>
+                <!-- 8 -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg class="icon-svg" viewBox="0 0 24 24"><path d="M12 2l-5.5 9h11L12 2zm0 3.84L13.93 9h-3.87L12 5.84zM17.5 13c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5z"/></svg>
+                    </div>
+                    <h3>Built-in Cache</h3>
+                    <p>Advanced caching like Breeze, Varnish, and Redis come pre-configured to speed up your site 3x.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="reveal" style="background: #fdfdfd;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Flexible Pricing That Scales</h2>
+                <p>Choose your cloud provider. Pay only for what you use. No long-term contracts.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="price-card">
+                    <h3>DigitalOcean</h3>
+                    <div class="price-val">$11<span>/mo</span></div>
+                    <ul style="list-style: none; margin-bottom: 30px; color: var(--text-light);">
+                        <li>1GB RAM</li>
+                        <li>1 Core Processor</li>
+                        <li>25GB Storage</li>
+                        <li>1TB Bandwidth</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Choose DO</a>
+                </div>
+                <div class="price-card popular">
+                    <div class="badge">Most Popular</div>
+                    <h3>DigitalOcean</h3>
+                    <div class="price-val">$28<span>/mo</span></div>
+                    <ul style="list-style: none; margin-bottom: 30px; color: var(--text-light);">
+                        <li>2GB RAM</li>
+                        <li>1 Core Processor</li>
+                        <li>50GB Storage</li>
+                        <li>2TB Bandwidth</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;">Start Free Trial</a>
+                </div>
+                <div class="price-card">
+                    <h3>AWS / Google</h3>
+                    <div class="price-val">$38<span>/mo</span></div>
+                    <ul style="list-style: none; margin-bottom: 30px; color: var(--text-light);">
+                        <li>2GB RAM</li>
+                        <li>2 vCPUs</li>
+                        <li>20GB Storage</li>
+                        <li>2GB Bandwidth</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;">Choose Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-to" class="reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>How to Launch WordPress in 4 Steps</h2>
+                <p>Getting your professional website online has never been easier.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>Choose Your App</h4>
+                    <p>Select WordPress from the list of applications.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>Select Provider</h4>
+                    <p>Pick DO, Linode, Vultr, AWS, or GCP.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>Pick Server Size</h4>
+                    <p>Scale resources based on your traffic needs.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">4</div>
+                    <h4>Launch Now</h4>
+                    <p>Your server will be ready in under 7 minutes!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="reveal" style="background: var(--secondary); color: white;">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Trusted by Thousands</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card" style="background: rgba(255,255,255,0.05); border: none; color: white;">
+                    <p style="font-style: italic; margin-bottom: 20px;">"Cloudways moved our agency sites from a slow shared host. Our page speeds improved by 200% immediately."</p>
+                    <strong>— Alex Rivera (Sample Review)</strong>
+                </div>
+                <div class="feature-card" style="background: rgba(255,255,255,0.05); border: none; color: white;">
+                    <p style="font-style: italic; margin-bottom: 20px;">"The best part is the 24/7 support. As a non-technical founder, I feel safe knowing they have my back."</p>
+                    <strong>— Sarah Jenkins (Sample Review)</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="reveal">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">Is there a free trial? <span>+</span></div>
+                <div class="faq-content">Yes! Cloudways offers a 3-day free trial on DigitalOcean, Linode, and Vultr plans so you can test the platform without a credit card.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">Can I migrate my existing site? <span>+</span></div>
+                <div class="faq-content">Absolutely. Cloudways provides a free WordPress migration plugin, and they also offer one free professional migration by their expert team.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-header">Do I need server management skills? <span>+</span></div>
+                <div class="faq-content">Not at all. Cloudways is a managed platform. They handle server security, OS updates, and stack optimizations so you can focus on your business.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="reveal">
+        <div class="container" style="text-align: center;">
+            <div class="section-title">
+                <h2>Ready to Scale?</h2>
+                <p>Join thousands of businesses that trust Cloudways for their web hosting.</p>
+                <div style="margin-top: 40px;">
+                    <a href="#" class="btn btn-primary" style="font-size: 1.2rem; padding: 20px 50px;">Start Your Free Trial</a>
+                    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-light);">No credit card required. Instant setup.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-links">
+                    <a href="#" class="footer-logo">CloudHostPro</a>
+                    <p>Expert cloud hosting reviews and tutorials to help you grow your online presence.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#why-cloud">Why Cloud</a>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                </div>
+            </div>
+            <div class="affiliate-disclosure">
+                <strong>Affiliate Disclosure:</strong> This website is an independent affiliate site. Some of the links on this page are affiliate links, meaning, at no additional cost to you, we may earn a commission if you click through and make a purchase. We only recommend services we believe provide value.
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CloudHostPro. All rights reserved. Support: contact@yourdomain.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTop">↑</button>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        });
+
+        // Mobile Menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileToggle.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Sticky Nav & Scroll Top
+        const nav = document.getElementById('navbar');
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+                scrollTopBtn.style.display = 'flex';
+            } else {
+                nav.classList.remove('scrolled');
+                scrollTopBtn.style.display = 'none';
+            }
+            
+            // Active Nav Highlighting
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href').includes(current)) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Reveal on Scroll
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // FAQ Accordion
+        const faqHeaders = document.querySelectorAll('.faq-header');
+        faqHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('active');
+                header.querySelector('span').textContent = item.classList.contains('active') ? '-' : '+';
+            });
+        });
+
+        // Smooth Scroll for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Close mobile menu
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
